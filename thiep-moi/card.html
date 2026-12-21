@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:"Be Vietnam Pro",sans-serif;color:#fff;position:relative;
+ background:
+  radial-gradient(55% 40% at 88% 30%,rgba(36,126,255,.55) 0%,transparent 72%),
+  radial-gradient(45% 30% at 0% 10%,rgba(255,222,126,.12) 0%,transparent 70%),
+  radial-gradient(60% 34% at 0% 100%,rgba(232,36,41,.34) 0%,transparent 72%),
+  linear-gradient(165deg,#0B2D7A 0%,#071D52 46%,#04102E 100%)}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px) 0 0/34px 34px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%)}
+/* Gold hairline frame */
+.frame{position:absolute;inset:26px;border:1px solid rgba(255,224,130,.28);border-radius:30px}
+.frame::before{content:"";position:absolute;left:60px;right:60px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#E82429 18%,#FFE082 50%,#5AC8FA 82%,transparent)}
+.wrap{position:absolute;inset:0;padding:78px 84px 0}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logos{display:flex;align-items:center;gap:18px}
+.logos img{height:34px}
+.logos span{width:1.5px;height:26px;background:rgba(255,255,255,.35)}
+.no{font-size:15px;font-weight:800;letter-spacing:.26em;color:#FFE082}
+.kicker{margin-top:58px;display:flex;align-items:center;gap:16px;font-size:19px;font-weight:800;letter-spacing:.3em;color:#FFE082;text-transform:uppercase}
+.kicker::before{content:"";width:52px;height:3px;background:linear-gradient(90deg,#E82429,#FFE082);border-radius:2px}
+h1{margin-top:16px;line-height:1.04;letter-spacing:-.025em}
+h1 .l{display:block;font-weight:300;font-size:56px;color:rgba(226,238,255,.94)}
+h1 .b{display:block;font-weight:700;font-size:70px}
+.gold{background:linear-gradient(125deg,#FFF8DC 0%,#F7D36C 28%,#FFFFFF 50%,#E5AA2C 74%,#FFF1B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.lead{margin-top:22px;font-size:23px;line-height:1.55;color:rgba(214,228,250,.88);max-width:860px}
+.lead b{color:#fff}
+.mid{margin-top:34px;display:grid;grid-template-columns:350px 1fr;gap:44px;align-items:center}
+.kv{width:350px;height:485px;object-fit:cover;border-radius:22px;border:2px solid rgba(255,224,130,.55);
+ box-shadow:0 0 60px rgba(40,128,255,.4),0 30px 70px rgba(3,10,32,.65);transform:rotate(-1.4deg)}
+.lbl{display:block;font-size:15px;font-weight:800;letter-spacing:.24em;color:#FFE082;text-transform:uppercase}
+.time{margin-top:10px;font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.date{margin-top:10px;font-size:30px;font-weight:700}
+.date em{font-style:normal;color:#FFE082}
+.sep{margin:34px 0 30px;border-top:1.5px dashed rgba(255,224,130,.35)}
+.venue{margin-top:12px;font-size:30px;font-weight:700;line-height:1.3}
+.addr{margin-top:8px;font-size:22px;color:rgba(214,228,250,.82)}
+/* QR call-to-action */
+.cta{position:absolute;left:84px;right:84px;bottom:104px;display:flex;align-items:center;gap:38px;padding:26px 34px 26px 26px;border-radius:26px;
+ background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,224,130,.4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 60px rgba(2,8,28,.5)}
+.qr{flex:none;width:200px;height:200px;padding:14px;border-radius:18px;background:#fff}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.cta-k{font-size:15px;font-weight:800;letter-spacing:.24em;color:#FFE082;text-transform:uppercase}
+.cta-t{margin-top:10px;font-size:31px;font-weight:700;line-height:1.25}
+.url{margin-top:16px;display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;font-size:24px;font-weight:700;
+ background:linear-gradient(135deg,#FF3B41 0%,#DF1822 54%,#AD0C15 100%);border:1px solid rgba(255,224,130,.5);box-shadow:0 12px 30px rgba(232,36,41,.4)}
+.url svg{width:24px;height:24px;color:#FFE8A3}
+.foot{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.14em;color:rgba(176,202,242,.6);text-transform:uppercase}
+</style></head><body>
+<div class="frame"></div>
+<div class="wrap">
+ <div class="top">
+  <div class="logos"><img src="../assets/logo-winmart-white.webp" alt=""><span></span><img src="../assets/logo-winmartplus-white.webp" alt=""></div>
+  <div class="no">NO. 6.000</div>
+ </div>
+ <div class="kicker">Thư mời</div>
+ <h1><span class="l">Chào mừng cửa hàng</span><span class="b">WinMart+ thứ <span class="gold">6.000</span></span></h1>
+ <p class="lead">Kính gửi <b>Anh/Chị</b> — trân trọng kính mời tham dự sự kiện đánh dấu cột mốc khai trương điểm bán 6.000 của WinMart/WinMart+.</p>
+ <div class="mid">
+  <img class="kv" src="../assets/kv.jpg" alt="">
+  <div>
+   <span class="lbl">Thời gian</span>
+   <div class="time gold">09:00</div>
+   <div class="date">Thứ Năm <em>·</em> 24/12/2026</div>
+   <div class="sep"></div>
+   <span class="lbl">Địa điểm</span>
+   <div class="venue">Cửa hàng WinMart+ S1.05<br>Vinhomes Smart City</div>
+   <div class="addr">Phường Tây Mỗ, TP. Hà Nội</div>
+  </div>
+ </div>
+</div>
+<div class="cta">
+ <div class="qr"><img src="qr.svg" alt=""></div>
+ <div>
+  <div class="cta-k">Xác nhận tham dự</div>
+  <div class="cta-t">Quét mã QR để xem thư mời<br>và xác nhận tham dự</div>
+  <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>wcmbrand.app/cm6000dt</div>
+ </div>
+</div>
+<div class="foot">Công ty Cổ phần Dịch vụ Thương mại Tổng hợp WinCommerce</div>
+</body></html>

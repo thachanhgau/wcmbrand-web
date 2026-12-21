@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xác nhận tham dự (đối tác): WinMart+ thứ 6.000</title>
+<style>
+:root {
+  --cobalt-950: #061840;
+  --cobalt-700: #1348B5;
+  --ink: #092356;
+  --ink-body: #334561;
+  --ink-muted: #5A6E8C;
+  --line: #DCE6F6;
+  --bg: #F4F7FC;
+  --gold: #C79A2B;
+  --red: #E82429;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(140deg, #0B2D7A 0%, #071D52 52%, #04102E 100%);
+  color: #FFFFFF;
+  padding: 22px 0 64px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header small { color: #FFE082; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; }
+header h1 { margin-top: 4px; font-size: 22px; letter-spacing: -0.01em; }
+header p { margin-top: 2px; color: rgba(218, 230, 250, 0.8); font-size: 13px; }
+header a { color: #FFE082; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: -42px;
+}
+.stat {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 26px rgba(6, 22, 58, 0.08);
+}
+.stat span { display: block; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+.stat b { display: block; margin-top: 2px; font-size: 28px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat--yes b { color: var(--gold); }
+.stat--no b { color: var(--ink-muted); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+.toolbar input, .toolbar select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+.toolbar input { flex: 1 1 240px; }
+button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { background: var(--cobalt-700); border-color: var(--cobalt-700); color: #FFFFFF; }
+button:hover { filter: brightness(0.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cobalt-700); outline-offset: 2px; }
+
+.table-wrap {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #EDF2FA; vertical-align: top; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); background: #F8FAFE; white-space: nowrap; }
+td.name { font-weight: 700; color: var(--ink); }
+td.when { white-space: nowrap; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+td a { color: var(--cobalt-700); text-decoration: none; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pill--yes { background: #FFF6DC; color: #8A6500; }
+.pill--no { background: #EEF2F8; color: var(--ink-muted); }
+.del { height: 30px; padding: 0 10px; font-size: 12px; color: var(--red); border-color: #F6D3D4; }
+.empty { padding: 40px 14px; text-align: center; color: var(--ink-muted); }
+.note { margin: 12px 0 40px; font-size: 12px; color: var(--ink-muted); }
+.err { color: var(--red); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .stat b { font-size: 22px; }
+  .stat { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>Đối tác · Xác nhận tham dự</small>
+    <h1>Chào mừng cửa hàng WinMart+ thứ 6.000</h1>
+    <p>09:00 &middot; Thứ Năm, 24/12/2026 &middot; Link gửi đối tác: <a href="/cm6000dt/" target="_blank" rel="noopener">wcmbrand.app/cm6000dt</a> &middot; Trang xác nhận: <a href="/cm6000dt/xacnhanthamdu/" target="_blank" rel="noopener">/xacnhanthamdu</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Thống kê">
+    <div class="stat"><span>Đã phản hồi</span><b id="s-total">–</b></div>
+    <div class="stat stat--yes"><span>Tham dự</span><b id="s-yes">–</b></div>
+    <div class="stat stat--no"><span>Không tham dự</span><b id="s-no">–</b></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Tìm theo tên, công ty, chức vụ, SĐT…" aria-label="Tìm kiếm">
+    <select id="filter" aria-label="Lọc theo phản hồi">
+      <option value="all">Tất cả</option>
+      <option value="1">Tham dự</option>
+      <option value="0">Không tham dự</option>
+    </select>
+    <button type="button" id="refresh">Làm mới</button>
+    <button type="button" class="primary" id="export">Xuất Excel (CSV)</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Họ và tên</th><th>Công ty</th><th>Chức vụ</th><th>Số điện thoại</th><th>Phản hồi</th><th>Cập nhật</th><th></th></tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="8" class="empty">Đang tải…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">Mỗi số điện thoại là một khách: khách gửi lại sẽ cập nhật phản hồi cũ. Thời gian theo giờ Việt Nam.</p>
+</main>
+
+<script>
+(() => {
+  let all = [];
+  const $ = (id) => document.getElementById(id);
+  const fmt = (utc) => {
+    const d = new Date(utc.replace(' ', 'T') + 'Z');
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(d).map((x) => [x.type, x.value]));
+    return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
+  };
+  const visible = () => {
+    const q = $('q').value.trim().toLowerCase();
+    const f = $('filter').value;
+    return all.filter((r) => (f === 'all' || String(r.attending) === f) &&
+      (!q || [r.name, r.company, r.title, r.phone].join(' ').toLowerCase().includes(q)));
+  };
+  const cell = (tr, text, cls) => {
+    const td = tr.insertCell();
+    td.textContent = text;
+    if (cls) td.className = cls;
+    return td;
+  };
+
+  const render = () => {
+    $('s-total').textContent = all.length;
+    $('s-yes').textContent = all.filter((r) => r.attending === 1).length;
+    $('s-no').textContent = all.filter((r) => r.attending === 0).length;
+    const list = visible();
+    const tbody = $('rows');
+    tbody.replaceChildren();
+    if (!list.length) {
+      const td = tbody.insertRow().insertCell();
+      td.colSpan = 8;
+      td.className = 'empty';
+      td.textContent = all.length ? 'Không có kết quả phù hợp.' : 'Chưa có phản hồi nào.';
+      return;
+    }
+    list.forEach((r, i) => {
+      const tr = tbody.insertRow();
+      cell(tr, i + 1, 'when');
+      cell(tr, r.name, 'name');
+      cell(tr, r.company);
+      cell(tr, r.title);
+      const tel = cell(tr, '');
+      const a = document.createElement('a');
+      a.href = `tel:${r.phone}`;
+      a.textContent = r.phone;
+      tel.append(a);
+      const pill = document.createElement('span');
+      pill.className = `pill ${r.attending ? 'pill--yes' : 'pill--no'}`;
+      pill.textContent = r.attending ? 'Tham dự' : 'Không tham dự';
+      cell(tr, '').append(pill);
+      cell(tr, fmt(r.updated_at), 'when');
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.textContent = 'Xóa';
+      del.addEventListener('click', () => remove(r));
+      cell(tr, '').append(del);
+    });
+  };
+
+  const load = async () => {
+    try {
+      const res = await fetch('/cm6000dt/admin/list.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Lỗi ${res.status}`);
+      all = await res.json();
+      render();
+    } catch (err) {
+      const td = $('rows').insertRow(0).insertCell();
+      td.colSpan = 8;
+      td.className = 'empty err';
+      td.textContent = `Không tải được danh sách (${err.message}). Bấm "Làm mới" để thử lại.`;
+    }
+  };
+
+  const remove = async (r) => {
+    if (!confirm(`Xóa phản hồi của ${r.name} (${r.phone})? Không thể hoàn tác.`)) return;
+    const res = await fetch(`/cm6000dt/admin/rsvp/${r.id}`, { method: 'DELETE' });
+    if (res.ok) {
+      all = all.filter((x) => x.id !== r.id);
+      render();
+    } else {
+      alert('Chưa xóa được, vui lòng thử lại.');
+    }
+  };
+
+  // CSV for Excel: UTF-8 BOM keeps Vietnamese accents; ="0912…" keeps the leading 0;
+  // a leading ' neutralises text that Excel would run as a formula.
+  const csvCell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+  const exportCsv = () => {
+    const head = ['STT', 'Họ và tên', 'Công ty', 'Chức vụ', 'Số điện thoại', 'Phản hồi', 'Cập nhật (giờ VN)', 'Gửi lần đầu (giờ VN)'];
+    const lines = visible().map((r, i) => [
+      csvCell(i + 1), csvCell(r.name), csvCell(r.company), csvCell(r.title),
+      `"=""${r.phone}"""`, csvCell(r.attending ? 'Tham dự' : 'Không tham dự'),
+      csvCell(fmt(r.updated_at)), csvCell(fmt(r.created_at))
+    ].join(','));
+    const blob = new Blob(['\uFEFF' + [head.map(csvCell).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const now = fmt(new Date().toISOString().slice(0, 19).replace('T', ' ')).replace(/[/: ]/g, '-');
+    a.download = `xac-nhan-tham-du-winmart-6000_${now}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  $('q').addEventListener('input', render);
+  $('filter').addEventListener('change', render);
+  $('refresh').addEventListener('click', load);
+  $('export').addEventListener('click', exportCsv);
+  load();
+})();
+</script>
+</body>
+</html>

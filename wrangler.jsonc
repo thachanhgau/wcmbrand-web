@@ -1,0 +1,21 @@
+{
+  // wcmbrand.app — static files in ./dist are served first; worker/index.js handles only
+  // /cm6000dt/api/rsvp (partner form) and /cm6000dt/admin (list, needs ADMIN_PASSWORD secret).
+  "name": "wcmbrand-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /cotmoc6000 -> /cotmoc6000/ so relative "assets/..." paths resolve
+    "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wcmbrand", "database_id": "751d3f1a-573b-4511-9454-27e8c57200c9" }
+  ],
+  // Per-IP request caps (period must be 10 or 60 s). Counted per Cloudflare location, so approximate.
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "6001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "ADMIN_LIMIT", "namespace_id": "6002", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "routes": [{ "pattern": "wcmbrand.app", "custom_domain": true }]
+}

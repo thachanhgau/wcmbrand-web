@@ -1,0 +1,7 @@
+# Local secrets (ADMIN_PASSWORD for wrangler dev) — never commit
+.dev.vars
+# Local D1 state (contains test rows) and build output
+.wrangler/
+dist/
+node_modules/
+.DS_Store

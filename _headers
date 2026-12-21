@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/cm6000dt/xacnhanthamdu/*
+  X-Frame-Options: DENY
+
+/cotmoc6000/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/cm6000dt/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

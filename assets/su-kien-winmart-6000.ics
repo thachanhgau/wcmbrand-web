@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WinCommerce//WinMart 6000//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:winmartplus-6000-20261224
+DTSTAMP:20261221T000000Z
+DTSTART:20261224T020000Z
+DTEND:20261224T040000Z
+SUMMARY:Chào mừng cửa hàng WinMart+ thứ 6.000
+LOCATION:Cửa hàng WinMart+ S1.05 Vinhomes Smart City\, Phường Tây M
+ ỗ\, TP. Hà Nội
+DESCRIPTION:Thư mời tham dự sự kiện Chào mừng cửa hàng WinMa
+ rt+ thứ 6.000 - 6.000 Sứ Mệnh: Mang lối sống hiện đại đế
+ n mọi gia đình Việt Nam.
+END:VEVENT
+END:VCALENDAR
