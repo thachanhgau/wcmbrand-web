@@ -12,7 +12,7 @@ Cập nhật: 22/12/2026. Mô tả theo mã nguồn hiện tại. Thông số ra
 | Quy tắc nghiệp vụ | Mỗi số điện thoại là một khách: gửi 1 lần, **thay đổi tối đa 2 lần** |
 | Hạ tầng | Cloudflare Workers + Workers Static Assets + D1 (SQLite) + Workers Rate Limiting + Workers Logs |
 | Domain | `wcmbrand.app` (Workers Custom Domain, Cloudflare tự quản lý DNS và chứng chỉ TLS) |
-| Mã nguồn | Repo GitHub riêng tư, gốc tại thư mục này |
+| Mã nguồn | Repo GitHub công khai (từ 22/12/2026), gốc tại thư mục này |
 
 Nguyên tắc thiết kế: **ít thành phần nhất có thể**. Không framework, không bundler, không thư viện JS phía client, không dependency trong `package.json`, không JavaScript của bên thứ ba. Mỗi trang là một file HTML tự chứa (CSS + JS inline); backend là một file JS (~170 dòng).
 
@@ -51,6 +51,8 @@ Static Assets được phục vụ **trước** Worker (không bật `run_worker
 | `thiep-moi/card.html` | Không deploy | Nguồn ảnh thiệp gửi đối tác, render bằng Chrome headless |
 
 **Phân biệt nội bộ / đối tác:** một script trong `<head>` thêm class `html.partner` khi path bắt đầu bằng `/cm6000dt`. CSS ẩn/hiện các phần tử `.partner-only` / `.internal-only` (nút "Xác nhận tham dự"). Đây là phân biệt **giao diện**, không phải phân quyền.
+
+**Ảnh preview (Open Graph):** cả 3 trang tĩnh trỏ `og:image` tới `https://wcmbrand.app/cotmoc6000/assets/og-kv.jpg` (1080×1080, cắt từ phần trên của `assets/kv.jpg`, chỉ có KV). Ảnh ngang `og.jpg` trước đây ghép KV với chữ nên bị cắt sai khi ứng dụng chat hiển thị thumbnail vuông; file này không còn được trang nào dùng và không được deploy.
 
 ### 3.2. Trang thư mời (`index.html`)
 
@@ -202,7 +204,7 @@ Mọi truy vấn dùng tham số bind (`?1…?5`).
 | Lộ URL nội bộ qua Referer | `Referrer-Policy` (`strict-origin-when-cross-origin` cho file tĩnh, `same-origin` cho Worker); ô bản đồ `no-referrer` | `_headers`, Worker, `index.html` |
 | Thư mời/form xuất hiện trên công cụ tìm kiếm | `X-Robots-Tag: noindex` toàn site (link preview Zalo/Facebook vẫn hoạt động) | `_headers`, Worker |
 | Cache dữ liệu nhạy cảm | `Cache-Control: no-store` cho API/admin | Worker |
-| Lộ secret / dữ liệu thử qua git | `.dev.vars` (quyền 600), `.wrangler/`, `dist/` trong `.gitignore`; đã kiểm tra lịch sử git không chứa `.dev.vars`; repo GitHub ở chế độ riêng tư | `.gitignore` |
+| Lộ secret / dữ liệu thử qua git | `.dev.vars` (quyền 600), `.wrangler/`, `dist/` trong `.gitignore`; đã kiểm tra toàn bộ lịch sử git không chứa `.dev.vars`, mật khẩu hay dữ liệu khách trước khi mở công khai repo (22/12/2026). Repo công khai nên không commit secret, file CSV xuất từ admin hay dữ liệu khách | `.gitignore` |
 | Test ghi nhầm vào production | `smoke.mjs` từ chối chạy khi URL chứa `wcmbrand.app` | `worker/smoke.mjs` |
 
 `database_id` trong `wrangler.jsonc` không phải secret (cần quyền tài khoản Cloudflare mới dùng được).
@@ -252,5 +254,5 @@ Các mục dưới đây không xử lý hết được bằng mã nguồn, ho�
 - **Đổi mật khẩu admin:** `wrangler secret put ADMIN_PASSWORD` (lệnh tạo mật khẩu ngẫu nhiên trong README), có hiệu lực ngay, không cần deploy lại.
 - **Sửa secret trên Dashboard:** tải lại tab Dashboard trước khi sửa, sau đó kiểm tra lại các endpoint (tab cũ có thể tạo version bằng code cũ).
 - **Khôi phục dữ liệu bị xóa nhầm:** D1 Time Travel (`wrangler d1 time-travel`) khôi phục DB về một thời điểm trước đó; thời hạn lưu tùy gói Cloudflare.
-- **Link preview trong ứng dụng chat bị cache:** tăng `?v=N` của `og:image` và chia sẻ lại URL có `?v=N`.
+- **Link preview trong ứng dụng chat bị cache:** đổi tên file ảnh hoặc thêm `?v=N` vào `og:image` rồi deploy; với Telegram, gửi link cho `@WebpageBot` để làm mới, sau đó chia sẻ lại.
 - **Chiến dịch mới trên `wcmbrand.app`:** thêm thư mục con vào `dist/` của Worker này; Worker khác gắn vào domain gốc sẽ chiếm toàn bộ domain.

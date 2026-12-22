@@ -20,13 +20,13 @@ Kiến trúc, luồng dữ liệu và bảo mật: xem [ARCHITECTURE.md](ARCHITE
 ```
 index.html            Trang thư mời (HTML + CSS + JS inline, ~209 KB nguồn)
 xacnhanthamdu.html    Trang form xác nhận tham dự
-assets/               Ảnh KV, logo, og.jpg, file lịch .ics (chỉ file được trang dùng mới được deploy)
+assets/               Ảnh KV, logo, og-kv.jpg, file lịch .ics (chỉ file được trang dùng mới được deploy)
 _headers              Header cache + bảo mật (CSP, chống iframe, noindex) cho file tĩnh
 worker/index.js       Backend: API RSVP (giới hạn 2 lần sửa), trang admin, rate limit, security header, audit log
 worker/admin.html     Giao diện admin (được bundle vào Worker, không nằm trong dist/)
 worker/schema.sql     Bảng D1 rsvp_cotmoc6000 (cột update_count được deploy.sh bổ sung cho DB cũ)
 worker/smoke.mjs      Smoke test (chỉ chạy với môi trường local)
-thiep-moi/            Ảnh thiệp gửi đối tác (không deploy). card.html là nguồn, render Chrome headless 1080×1350 @2x; QR → /cm6000dt/
+thiep-moi/            Ảnh thiệp gửi đối tác, gồm bản chung và bản "Kính gửi Anh" / "Kính gửi Chị" (không deploy). card.html là nguồn, render Chrome headless 1080×1350 @2x; QR → /cm6000dt/
 deploy.sh             Build dist/ + tạo/cập nhật bảng D1 + deploy
 wrangler.jsonc        Cấu hình Worker: assets, D1, rate limit, custom domain
 ```
@@ -73,6 +73,17 @@ printf '%s' "$PW" | npx wrangler@4 secret put ADMIN_PASSWORD; unset PW
 Có thể đặt trên Cloudflare Dashboard (Workers & Pages → wcmbrand-web → Settings → Variables and Secrets).
 
 > **Lưu ý:** sau khi sửa secret trên Dashboard, hãy tải lại tab Dashboard trước khi sửa tiếp, hoặc chạy lại `./deploy.sh`. Tab mở từ trước lần deploy có thể tạo version mới bằng code cũ (đã xảy ra ngày 21/12/2026).
+
+## Ảnh preview khi chia sẻ link
+
+Cả 3 trang dùng chung `assets/og-kv.jpg` (1080×1080, chỉ có KV). Ảnh vuông để ứng dụng chat cắt thumbnail vuông không bị mất chữ. Tạo lại từ KV gốc trên macOS:
+
+```sh
+sips -s format jpeg -s formatOptions 100 -c 1066 1066 --cropOffset 1 72 assets/kv.jpg --out assets/og-kv.jpg
+sips -z 1080 1080 -s formatOptions 72 assets/og-kv.jpg
+```
+
+Khi thay ảnh, đổi tên file hoặc thêm `?v=N` vào `og:image` trong `index.html` và `xacnhanthamdu.html`, rồi deploy. Telegram còn giữ preview cũ thì gửi link cho `@WebpageBot` để làm mới.
 
 ## Thêm chiến dịch mới
 
