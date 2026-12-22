@@ -1,9 +1,13 @@
+# Invitation pages are for invited guests only: no search indexing, no framing.
+# ponytail: script-src keeps 'unsafe-inline' (inline <script> + font onload handler, minified at build);
+# hashes computed in deploy.sh after minify would remove it if the pages ever render user input.
+# cloudflareinsights: Cloudflare Web Analytics beacon, injected into the HTML by Cloudflare at the edge.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-
-/cm6000dt/xacnhanthamdu/*
   X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://mt0.google.com https://mt1.google.com https://mt2.google.com https://mt3.google.com https://server.arcgisonline.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 
 /cotmoc6000/assets/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400

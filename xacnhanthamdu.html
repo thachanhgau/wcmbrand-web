@@ -432,6 +432,8 @@ legend, .field label {
 }
 .done p { margin: 10px auto 0; max-width: 440px; font-size: 14.5px; color: rgba(224, 236, 255, 0.86); }
 .done-actions { margin-top: 24px; display: grid; gap: 10px; }
+.done .done-note { margin-top: 18px; font-size: 12.5px; color: rgba(186, 212, 250, 0.72); }
+.done-note:empty { display: none; }
 .done-links { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; }
 .linkish {
   background: none;
@@ -534,7 +536,7 @@ legend, .field label {
             <h2 id="rsvp-title">Hồi đáp thư mời</h2>
             <span>No. 6.000</span>
           </header>
-          <p class="folio-lead">Kính mong Anh/Chị dành ít phút xác nhận để Ban tổ chức được đón tiếp chu đáo.</p>
+          <p class="folio-lead">Kính mong Anh/Chị dành ít phút xác nhận để Ban tổ chức được đón tiếp chu đáo. Sau khi gửi, Anh/Chị có thể thay đổi phản hồi tối đa 2 lần.</p>
 
           <form id="rsvp-form" novalidate>
             <fieldset>
@@ -608,6 +610,7 @@ legend, .field label {
             <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=WinMart%2B%20S1.05%20Vinhomes%20Smart%20City%2C%20T%C3%A2y%20M%E1%BB%97%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">Chỉ đường</a>
           </div>
 
+          <p class="done-note" id="done-note"></p>
           <div class="done-links">
             <button class="linkish" type="button" id="again">Thay đổi phản hồi</button>
             <a class="linkish" href="../">Xem lại thư mời</a>
@@ -670,6 +673,11 @@ legend, .field label {
         ? 'Ban tổ chức rất hân hạnh được đón tiếp Anh/Chị lúc 09:00, Thứ Năm 24/12/2026 tại Cửa hàng WinMart+ S1.05 Vinhomes Smart City.'
         : 'Ban tổ chức đã ghi nhận phản hồi và rất mong có dịp được đón tiếp Anh/Chị trong những sự kiện tiếp theo của WinMart & WinMart+.';
       document.getElementById('done-actions').hidden = !yes;
+      const left = Number(out.updatesLeft);
+      document.getElementById('done-note').textContent = left > 0
+        ? `Anh/Chị có thể thay đổi phản hồi thêm ${left} lần.`
+        : 'Phản hồi đã được chốt. Nếu cần điều chỉnh, kính mong Anh/Chị liên hệ Ban tổ chức.';
+      document.getElementById('again').hidden = !(left > 0);
       rsvp.hidden = true;
       done.hidden = false;
       done.focus();

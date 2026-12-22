@@ -143,12 +143,12 @@ tr:last-child td { border-bottom: 0; }
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>#</th><th>Họ và tên</th><th>Công ty</th><th>Chức vụ</th><th>Số điện thoại</th><th>Phản hồi</th><th>Cập nhật</th><th></th></tr>
+        <tr><th>#</th><th>Họ và tên</th><th>Công ty</th><th>Chức vụ</th><th>Số điện thoại</th><th>Phản hồi</th><th>Cập nhật</th><th>Lần sửa</th><th></th></tr>
       </thead>
       <tbody id="rows"><tr><td colspan="8" class="empty">Đang tải…</td></tr></tbody>
     </table>
   </div>
-  <p class="note">Mỗi số điện thoại là một khách: khách gửi lại sẽ cập nhật phản hồi cũ. Thời gian theo giờ Việt Nam.</p>
+  <p class="note">Mỗi số điện thoại là một khách: khách gửi lại sẽ cập nhật phản hồi cũ, tối đa 2 lần. Muốn cho khách gửi lại từ đầu thì xóa dòng của khách. Thời gian theo giờ Việt Nam.</p>
 </main>
 
 <script>
@@ -184,7 +184,7 @@ tr:last-child td { border-bottom: 0; }
     tbody.replaceChildren();
     if (!list.length) {
       const td = tbody.insertRow().insertCell();
-      td.colSpan = 8;
+      td.colSpan = 9;
       td.className = 'empty';
       td.textContent = all.length ? 'Không có kết quả phù hợp.' : 'Chưa có phản hồi nào.';
       return;
@@ -205,6 +205,7 @@ tr:last-child td { border-bottom: 0; }
       pill.textContent = r.attending ? 'Tham dự' : 'Không tham dự';
       cell(tr, '').append(pill);
       cell(tr, fmt(r.updated_at), 'when');
+      cell(tr, `${r.update_count}/2`, 'when');
       const del = document.createElement('button');
       del.className = 'del';
       del.type = 'button';
@@ -222,7 +223,7 @@ tr:last-child td { border-bottom: 0; }
       render();
     } catch (err) {
       const td = $('rows').insertRow(0).insertCell();
-      td.colSpan = 8;
+      td.colSpan = 9;
       td.className = 'empty err';
       td.textContent = `Không tải được danh sách (${err.message}). Bấm "Làm mới" để thử lại.`;
     }
@@ -247,11 +248,11 @@ tr:last-child td { border-bottom: 0; }
     return `"${s.replace(/"/g, '""')}"`;
   };
   const exportCsv = () => {
-    const head = ['STT', 'Họ và tên', 'Công ty', 'Chức vụ', 'Số điện thoại', 'Phản hồi', 'Cập nhật (giờ VN)', 'Gửi lần đầu (giờ VN)'];
+    const head = ['STT', 'Họ và tên', 'Công ty', 'Chức vụ', 'Số điện thoại', 'Phản hồi', 'Cập nhật (giờ VN)', 'Gửi lần đầu (giờ VN)', 'Số lần sửa'];
     const lines = visible().map((r, i) => [
       csvCell(i + 1), csvCell(r.name), csvCell(r.company), csvCell(r.title),
       `"=""${r.phone}"""`, csvCell(r.attending ? 'Tham dự' : 'Không tham dự'),
-      csvCell(fmt(r.updated_at)), csvCell(fmt(r.created_at))
+      csvCell(fmt(r.updated_at)), csvCell(fmt(r.created_at)), csvCell(r.update_count)
     ].join(','));
     const blob = new Blob(['\uFEFF' + [head.map(csvCell).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');

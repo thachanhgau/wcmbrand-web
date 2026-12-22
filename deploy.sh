@@ -5,9 +5,18 @@
 #   /cm6000dt/xacnhanthamdu/     partner RSVP form (xacnhanthamdu.html) -> worker /cm6000dt/api/rsvp
 #
 #   ./deploy.sh         build + ensure DB table + deploy
-#   ./deploy.sh build   build only (for `npx wrangler dev` local testing)
+#   ./deploy.sh build   build + local DB table (for `npx wrangler dev` local testing)
 set -e
 cd "$(dirname "$0")"
+
+# $1 = --local | --remote. CREATE TABLE IF NOT EXISTS is safe to repeat; SQLite has no
+# "ADD COLUMN IF NOT EXISTS", so on a repeat run the ALTER's "duplicate column" error is expected.
+db_schema() {
+  npx -y wrangler@4 d1 execute wcmbrand "$1" --file worker/schema.sql
+  out=$(npx -y wrangler@4 d1 execute wcmbrand "$1" --command \
+    "ALTER TABLE rsvp_cotmoc6000 ADD COLUMN update_count INTEGER NOT NULL DEFAULT 0" 2>&1) ||
+    echo "$out" | grep -q 'duplicate column' || { echo "$out"; exit 1; }
+}
 rm -rf dist
 mkdir -p dist/cotmoc6000/assets dist/cm6000dt/assets dist/cm6000dt/xacnhanthamdu
 # Minified copies only (sources stay readable): ~15% smaller over the wire after brotli
@@ -25,6 +34,6 @@ for f in $(grep -ohE 'assets/[A-Za-z0-9._-]+' index.html xacnhanthamdu.html | so
 done
 cp _headers dist/
 find dist -type f | sort
-[ "$1" = build ] && exit 0
-npx -y wrangler@4 d1 execute wcmbrand --remote --file worker/schema.sql
+[ "$1" = build ] && { db_schema --local; exit 0; }
+db_schema --remote
 npx -y wrangler@4 deploy
