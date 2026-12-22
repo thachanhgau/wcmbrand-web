@@ -73,7 +73,7 @@ JS thuần trong một IIFE, gồm:
 ### 3.3. Trang xác nhận (`xacnhanthamdu.html`)
 
 - Trường: `attending` (radio `yes`/`no`), `name`, `company`, `title`, `phone`, và `website` (honeypot, ẩn, `tabindex=-1`).
-- Đầu form thông báo trước: "Sau khi gửi, Anh/Chị có thể thay đổi phản hồi tối đa 2 lần."
+- Đầu form thông báo trước: "Sau khi gửi, Quý Đối Tác có thể thay đổi phản hồi tối đa 2 lần."
 - Validate phía client: bắt buộc chọn tham dự, các trường không rỗng, số điện thoại đúng mẫu; đánh dấu `aria-invalid` và focus vào trường lỗi đầu tiên.
 - Gửi `fetch POST` JSON tới `/cm6000dt/api/rsvp`; phân biệt lỗi mạng (`TypeError`) với lỗi máy chủ trả về.
 - Thành công: hiển thị lời cảm ơn theo lựa chọn và số lần còn được thay đổi (`updatesLeft` từ API). Hết lượt thì báo "Phản hồi đã được chốt" và ẩn nút "Thay đổi phản hồi".

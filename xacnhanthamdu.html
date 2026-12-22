@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xác nhận tham dự: Chào mừng cửa hàng WinMart+ thứ 6.000</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Trân trọng kính mời Anh/Chị tham dự sự kiện Chào mừng cửa hàng WinMart+ thứ 6.000 – 09:00, Thứ Năm 24/12/2026 tại Cửa hàng WinMart+ S1.05 Vinhomes Smart City, Phường Tây Mỗ, TP. Hà Nội.">
+<meta name="description" content="Trân trọng kính mời Quý Đối Tác tham dự sự kiện Chào mừng cửa hàng WinMart+ thứ 6.000 – 09:00, Thứ Năm 24/12/2026 tại Cửa hàng WinMart+ S1.05 Vinhomes Smart City, Phường Tây Mỗ, TP. Hà Nội.">
 <meta name="theme-color" content="#061840">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wcmbrand.app/cm6000dt/xacnhanthamdu/">
 <meta property="og:title" content="Xác nhận tham dự: Chào mừng cửa hàng WinMart+ thứ 6.000">
-<meta property="og:description" content="Kính mời Anh/Chị xác nhận tham dự – 09:00, Thứ Năm 24/12/2026 tại WinMart+ S1.05 Vinhomes Smart City, Hà Nội.">
+<meta property="og:description" content="Kính mời Quý Đối Tác xác nhận tham dự – 09:00, Thứ Năm 24/12/2026 tại WinMart+ S1.05 Vinhomes Smart City, Hà Nội.">
 <meta property="og:image" content="https://wcmbrand.app/cotmoc6000/assets/og-kv.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -536,11 +536,11 @@ legend, .field label {
             <h2 id="rsvp-title">Hồi đáp thư mời</h2>
             <span>No. 6.000</span>
           </header>
-          <p class="folio-lead">Kính mong Anh/Chị dành ít phút xác nhận để Ban tổ chức được đón tiếp chu đáo. Sau khi gửi, Anh/Chị có thể thay đổi phản hồi tối đa 2 lần.</p>
+          <p class="folio-lead">Kính mong Quý Đối Tác dành ít phút xác nhận để Ban tổ chức được đón tiếp chu đáo. Sau khi gửi, Quý Đối Tác có thể thay đổi phản hồi tối đa 2 lần.</p>
 
           <form id="rsvp-form" novalidate>
             <fieldset>
-              <legend>Anh/Chị có thể tham dự? <span class="req">*</span></legend>
+              <legend>Quý Đối Tác có thể tham dự? <span class="req">*</span></legend>
               <div class="choices">
                 <label class="choice choice--yes">
                   <input type="radio" name="attending" value="yes">
@@ -637,7 +637,7 @@ legend, .field label {
     errorEl.textContent = '';
     const data = Object.fromEntries(new FormData(form));
     if (!data.attending) {
-      errorEl.textContent = 'Kính mong Anh/Chị chọn có thể tham dự hay không.';
+      errorEl.textContent = 'Kính mong Quý Đối Tác chọn có thể tham dự hay không.';
       form.querySelector('input[name="attending"]').focus();
       return;
     }
@@ -651,7 +651,7 @@ legend, .field label {
     if (firstBad) {
       errorEl.textContent = firstBad === form.elements.phone && form.elements.phone.value.trim()
         ? 'Số điện thoại chưa đúng định dạng.'
-        : 'Kính mong Anh/Chị điền đầy đủ các thông tin có dấu *.';
+        : 'Kính mong Quý Đối Tác điền đầy đủ các thông tin có dấu *.';
       firstBad.focus();
       return;
     }
@@ -665,18 +665,18 @@ legend, .field label {
         body: JSON.stringify(data)
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || 'Chưa gửi được, Anh/Chị vui lòng thử lại.');
+      if (!res.ok) throw new Error(out.error || 'Chưa gửi được, Quý Đối Tác vui lòng thử lại.');
 
       const yes = data.attending === 'yes';
-      document.getElementById('done-title').textContent = `Trân trọng cảm ơn Anh/Chị ${data.name.trim()}`;
+      document.getElementById('done-title').textContent = `Trân trọng cảm ơn Quý Đối Tác ${data.name.trim()}`;
       document.getElementById('done-text').textContent = yes
-        ? 'Ban tổ chức rất hân hạnh được đón tiếp Anh/Chị lúc 09:00, Thứ Năm 24/12/2026 tại Cửa hàng WinMart+ S1.05 Vinhomes Smart City.'
-        : 'Ban tổ chức đã ghi nhận phản hồi và rất mong có dịp được đón tiếp Anh/Chị trong những sự kiện tiếp theo của WinMart & WinMart+.';
+        ? 'Ban tổ chức rất hân hạnh được đón tiếp Quý Đối Tác lúc 09:00, Thứ Năm 24/12/2026 tại Cửa hàng WinMart+ S1.05 Vinhomes Smart City.'
+        : 'Ban tổ chức đã ghi nhận phản hồi và rất mong có dịp được đón tiếp Quý Đối Tác trong những sự kiện tiếp theo của WinMart & WinMart+.';
       document.getElementById('done-actions').hidden = !yes;
       const left = Number(out.updatesLeft);
       document.getElementById('done-note').textContent = left > 0
-        ? `Anh/Chị có thể thay đổi phản hồi thêm ${left} lần.`
-        : 'Phản hồi đã được chốt. Nếu cần điều chỉnh, kính mong Anh/Chị liên hệ Ban tổ chức.';
+        ? `Quý Đối Tác có thể thay đổi phản hồi thêm ${left} lần.`
+        : 'Phản hồi đã được chốt. Nếu cần điều chỉnh, kính mong Quý Đối Tác liên hệ Ban tổ chức.';
       document.getElementById('again').hidden = !(left > 0);
       rsvp.hidden = true;
       done.hidden = false;
@@ -684,7 +684,7 @@ legend, .field label {
       done.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } catch (err) {
       errorEl.textContent = err instanceof TypeError // fetch network failure (Chrome/Safari word it differently)
-        ? 'Mất kết nối mạng, Anh/Chị vui lòng thử lại.'
+        ? 'Mất kết nối mạng, Quý Đối Tác vui lòng thử lại.'
         : err.message;
     } finally {
       button.disabled = false;

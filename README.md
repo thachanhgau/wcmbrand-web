@@ -11,7 +11,7 @@ Kiến trúc, luồng dữ liệu và bảo mật: xem [ARCHITECTURE.md](ARCHITE
 | URL | Nguồn | Mô tả |
 |---|---|---|
 | `/cotmoc6000/` | `index.html` | Thư mời nội bộ |
-| `/cm6000dt/` | `index.html` (cùng file) | Thư mời đối tác: JS hiện thêm nút "Xác nhận tham dự" trên path này |
+| `/cm6000dt/` | `index.html` (cùng file) | Thư mời đối tác: `deploy.sh` đổi "Anh/Chị" thành "Quý Đối Tác", JS hiện thêm nút "Xác nhận tham dự" trên path này |
 | `/cm6000dt/xacnhanthamdu/` | `xacnhanthamdu.html` | Form xác nhận → `POST /cm6000dt/api/rsvp` |
 | `/cm6000dt/admin` | `worker/admin.html` | Danh sách phản hồi, số lần sửa, lọc, xóa, xuất CSV (mở bằng Excel). Cần mật khẩu |
 
@@ -26,7 +26,7 @@ worker/index.js       Backend: API RSVP (giới hạn 2 lần sửa), trang admi
 worker/admin.html     Giao diện admin (được bundle vào Worker, không nằm trong dist/)
 worker/schema.sql     Bảng D1 rsvp_cotmoc6000 (cột update_count được deploy.sh bổ sung cho DB cũ)
 worker/smoke.mjs      Smoke test (chỉ chạy với môi trường local)
-thiep-moi/            Ảnh thiệp gửi đối tác, gồm bản chung và bản "Kính gửi Anh" / "Kính gửi Chị" (không deploy). card.html là nguồn, render Chrome headless 1080×1350 @2x; QR → /cm6000dt/
+thiep-moi/            Ảnh thiệp gửi đối tác, gồm bản chung "Kính gửi Quý Đối Tác" và bản "Kính gửi Anh" / "Kính gửi Chị" (không deploy). card.html là nguồn, render Chrome headless 1080×1350 @2x; QR → /cm6000dt/
 deploy.sh             Build dist/ + tạo/cập nhật bảng D1 + deploy
 wrangler.jsonc        Cấu hình Worker: assets, D1, rate limit, custom domain
 ```

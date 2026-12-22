@@ -25,7 +25,8 @@ minify() {
     --minify-css '{"level":1}' --minify-js true --decode-entities -o "$2" "$1"
 }
 minify index.html dist/cotmoc6000/index.html
-sed 's#"https://wcmbrand.app/cotmoc6000/"#"https://wcmbrand.app/cm6000dt/"#' dist/cotmoc6000/index.html > dist/cm6000dt/index.html
+# Partner copy: own canonical URL, and addresses guests as "Quý Đối Tác" instead of "Anh/Chị"
+sed -e 's#"https://wcmbrand.app/cotmoc6000/"#"https://wcmbrand.app/cm6000dt/"#' -e 's#Anh/Chị#Quý Đối Tác#g' dist/cotmoc6000/index.html > dist/cm6000dt/index.html
 minify xacnhanthamdu.html dist/cm6000dt/xacnhanthamdu/index.html
 # Only ship the assets the pages reference (identical files are uploaded once by Cloudflare)
 for f in $(grep -ohE 'assets/[A-Za-z0-9._-]+' index.html xacnhanthamdu.html | sort -u); do

@@ -39,7 +39,7 @@ async function submit(request, env) {
   const attending = body.attending === 'yes' ? 1 : body.attending === 'no' ? 0 : null;
 
   if (!name || !company || !title || attending === null) {
-    return json({ error: 'Kính mong Anh/Chị điền đầy đủ thông tin và chọn phản hồi tham dự.' }, 400);
+    return json({ error: 'Kính mong Quý Đối Tác điền đầy đủ thông tin và chọn phản hồi tham dự.' }, 400);
   }
   if (!phone) return json({ error: 'Số điện thoại chưa đúng định dạng.' }, 400);
 
@@ -57,7 +57,7 @@ async function submit(request, env) {
   if (!row) {
     return json({
       error: `Số điện thoại này đã thay đổi phản hồi đủ ${MAX_UPDATES} lần, phản hồi gần nhất vẫn được giữ nguyên. ` +
-        'Nếu cần điều chỉnh, kính mong Anh/Chị liên hệ Ban tổ chức.',
+        'Nếu cần điều chỉnh, kính mong Quý Đối Tác liên hệ Ban tổ chức.',
     }, 409);
   }
   return json({ ok: true, updatesLeft: MAX_UPDATES - row.update_count });
@@ -135,7 +135,7 @@ async function route(request, env, url) {
       return json({ error: 'Không hỗ trợ.' }, 415);
     }
     if (await tooFast(env.FORM_LIMIT, request)) {
-      return json({ error: 'Anh/Chị gửi quá nhanh, vui lòng thử lại sau ít phút.' }, 429);
+      return json({ error: 'Quý Đối Tác gửi quá nhanh, vui lòng thử lại sau ít phút.' }, 429);
     }
     return submit(request, env);
   }
