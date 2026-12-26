@@ -4,11 +4,13 @@
   "name": "wcmbrand-web",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    // /cotmoc6000 -> /cotmoc6000/ so relative "assets/..." paths resolve
-    "html_handling": "auto-trailing-slash"
-  },
+  // Event ended 24/12/2026: static pages taken down 26/12/2026. To serve pages again, uncomment
+  // this block and remove the "Event ended" check in worker/index.js.
+  // "assets": {
+  //   "directory": "./dist",
+  //   // /cotmoc6000 -> /cotmoc6000/ so relative "assets/..." paths resolve
+  //   "html_handling": "auto-trailing-slash"
+  // },
   "d1_databases": [
     { "binding": "DB", "database_name": "wcmbrand", "database_id": "751d3f1a-573b-4511-9454-27e8c57200c9" }
   ],

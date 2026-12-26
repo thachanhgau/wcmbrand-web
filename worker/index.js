@@ -119,6 +119,10 @@ async function route(request, env, url) {
   const path = url.pathname;
   const isApi = path === `${BASE}/api/rsvp`;
   const isAdmin = path === `${BASE}/admin` || path.startsWith(`${BASE}/admin/`);
+  // Event ended: invitation pages, their images and the RSVP API are closed; only the admin list stays
+  if (!isAdmin && /^\/(cotmoc6000|cm6000dt)(\/|$)/.test(path)) {
+    return new Response('Sự kiện đã kết thúc.', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
   if (!isApi && !isAdmin) {
     return new Response('Không tìm thấy trang.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
